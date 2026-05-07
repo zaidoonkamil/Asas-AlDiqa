@@ -1,26 +1,229 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-950: #06101a;
+  --navy-900: #0a1929;
+  --navy-800: #102236;
+  --navy-700: #182d42;
+  --navy-600: #1f3750;
+  --gold-700: #8a6a1e;
+  --gold-600: #a87c28;
+  --gold-500: #c9a84c;
+  --gold-400: #dab95e;
+  --gold-300: #e8c97a;
+  --gold-100: #f5e4b0;
+  --text-main: #f0f4f8;
+  --text-sub: #c8d4de;
+  --text-muted: #8a9aaa;
+  --text-faint: #5a6a7a;
+  --line-gold: rgba(201, 168, 76, 0.18);
+  --line-gold-strong: rgba(201, 168, 76, 0.32);
+  --glow-gold: rgba(201, 168, 76, 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  direction: rtl;
+  background: var(--navy-900);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Tahoma", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Layout */
+.site-container {
+  width: min(100% - 2.5rem, 1300px);
+  margin-inline: auto;
+}
+
+/* Typography system */
+.section-eyebrow {
+  margin: 0 0 0.875rem;
+  color: var(--gold-500);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  color: white;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.section-copy {
+  margin: 1.5rem auto 0;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+/* Color utilities */
+.gold-text {
+  color: var(--gold-500);
+}
+
+.gold-surface {
+  background: linear-gradient(135deg, var(--gold-700) 0%, var(--gold-500) 50%, var(--gold-300) 100%);
+  color: var(--navy-900);
+}
+
+/* Card panels */
+.panel {
+  background: rgba(16, 34, 54, 0.72);
+  border: 1px solid var(--line-gold);
+  backdrop-filter: blur(4px);
+}
+
+.panel-soft {
+  background: rgba(6, 16, 26, 0.5);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.panel-hover {
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.panel-hover:hover {
+  border-color: var(--line-gold-strong);
+  background: rgba(20, 42, 66, 0.88);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(201, 168, 76, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Gold glow button */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  transition: box-shadow 0.22s ease, transform 0.18s ease, filter 0.18s ease;
+  box-shadow: 0 8px 28px var(--glow-gold);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 12px 40px rgba(201, 168, 76, 0.38);
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  border: 1.5px solid rgba(201, 168, 76, 0.45);
+  color: var(--gold-300);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(201, 168, 76, 0.09);
+  border-color: rgba(201, 168, 76, 0.7);
+  transform: translateY(-1px);
+}
+
+/* Icon box */
+.icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.625rem;
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--gold-500);
+  border: 1px solid rgba(201, 168, 76, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.panel-hover:hover .icon-box {
+  background: rgba(201, 168, 76, 0.16);
+  border-color: rgba(201, 168, 76, 0.28);
+  transform: scale(1.05);
+}
+
+/* Gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  opacity: 0.25;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.35); }
+  70% { box-shadow: 0 0 0 12px rgba(201, 168, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease both;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease infinite;
+}
+
+/* Decorative radial blobs */
+.blob-gold {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+  pointer-events: none;
 }
