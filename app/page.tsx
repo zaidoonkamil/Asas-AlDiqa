@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Products from "./components/Products";
+import StationeryGallery from "./components/StationeryGallery";
 import WhyUs from "./components/WhyUs";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <About />
         <Products />
+        <StationeryGallery />
         <WhyUs />
         <Contact />
       </main>
